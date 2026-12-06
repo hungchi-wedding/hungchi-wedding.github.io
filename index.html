@@ -8,13 +8,13 @@
   var V={
     nhagai:{label:"Nhà gái · 16:00 thứ Bảy 19/12",bride:true,fam:[GAI,TRAI],lead:"BỮA CƠM THÂN MẬT",time:"16:00, THỨ BẢY",day:19,dow:"thứ Bảy",ts:"2026-12-19T16:00:00+07:00",
       lunar:"(Tức ngày 11 tháng 11 năm Bính Ngọ)",venue:"TƯ GIA NHÀ GÁI",addr:ADDR_GAI,extra:true,guest:1,
-      tl:[{h3:"BỮA CƠM THÂN MẬT",sub:"Thứ Bảy 19.12 · Tư gia nhà gái",ev:[["16:00","Đón khách"],["16:30","Khai tiệc"]]},LTH]},
+      tl:[{h3:"BỮA CƠM THÂN MẬT",sub:"Thứ Bảy 19.12 · Tư gia nhà gái",ev:[["16:00","Đón khách"],["","Khai tiệc"]]}]},
     nhatrai1:{label:"Nhà trai · 17:00 thứ Bảy 19/12",fam:[TRAI,GAI],lead:"BỮA CƠM THÂN MẬT",time:"17:00, THỨ BẢY",day:19,dow:"thứ Bảy",ts:"2026-12-19T17:00:00+07:00",
       lunar:"(Tức ngày 11 tháng 11 năm Bính Ngọ)",venue:"TƯ GIA NHÀ TRAI",addr:ADDR_TRAI,extra:true,guest:0,
-      tl:[{h3:"BỮA CƠM THÂN MẬT",sub:"Thứ Bảy 19.12 · Tư gia nhà trai",ev:[["17:00","Đón khách"],["17:30","Khai tiệc"]]},LTH]},
+      tl:[{h3:"BỮA CƠM THÂN MẬT",sub:"Thứ Bảy 19.12 · Tư gia nhà trai",ev:[["17:00","Đón khách"],["","Khai tiệc"]]}]},
     nhatrai2:{label:"Nhà trai · 10:00 Chủ Nhật 20/12",fam:[TRAI,GAI],lead:"LỄ THÀNH HÔN",time:"10:00, CHỦ NHẬT",day:20,dow:"Chủ Nhật",ts:"2026-12-20T10:00:00+07:00",
       lunar:"(Tức ngày 12 tháng 11 năm Bính Ngọ)",venue:"TƯ GIA NHÀ TRAI",addr:ADDR_TRAI,extra:false,guest:0,
-      tl:[{h3:"LỄ THÀNH HÔN",sub:"Chủ Nhật 20.12 · Tư gia nhà trai",ev:[["10:00","Đón khách"],["10:30","Lễ thành hôn"],["11:00","Khai tiệc"]]}]}
+      tl:[{h3:"LỄ THÀNH HÔN",sub:"Chủ Nhật 20.12 · Tư gia nhà trai",ev:[["10:00","Đón khách"],["","Lễ thành hôn"],["","Khai tiệc"]]}]}
   };
   var k="nhatrai2";
   try{ var q=new URLSearchParams(location.search).get("thiep"); if(q&&V[q]) k=q; }catch(e){}
@@ -1042,11 +1042,12 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbyFW8kASlk_rxRNMLbCtdLa
   $$(".cal td").forEach(function(td){ if(td.textContent.trim()===String(c.day)){ td.classList.add("hl"); td.innerHTML="<span>"+c.day+"</span>"; } });
   var cal=$(".cal"); if(cal) cal.setAttribute("aria-label","Lịch tháng 12 năm 2026, ngày "+c.day+" "+c.dow);
   var gs=$$(".tl-group");
-  gs.forEach(function(g,i){ var d=c.tl[i]; if(!d){ g.hidden=true; g.style.display="none"; return; }
+  gs.forEach(function(g,i){ var d=c.tl[i-(gs.length-c.tl.length)]; if(!d){ g.hidden=true; g.style.display="none"; return; }
     g.querySelector("h3").innerHTML=d.h3+"<small>"+d.sub+"</small>";
     var evs=g.querySelectorAll(".tl .ev"), icons=[].map.call(g.closest(".timeline-page").querySelectorAll(".tl-ico"),function(i){return i.src});
-    evs.forEach(function(e,j){ var v=d.ev[j]; if(!v){ e.style.display="none"; return; }
-      e.querySelector(".t").textContent=v[0]; e.querySelector(".n").textContent=v[1]; });
+    var plate=evs[evs.length-1].querySelector(".tl-ico"); plate=plate&&plate.src;
+    evs.forEach(function(e,j){ var v=d.ev[j]; if(v&&v[1]==="Khai tiệc"&&plate){ var ic=e.querySelector(".tl-ico"); if(ic) ic.src=plate; } if(!v){ e.style.display="none"; return; }
+      var te=e.querySelector(".t"); te.textContent=v[0]; te.style.display=v[0]?"":"none"; e.querySelector(".n").textContent=v[1]; });
   });
   var gsel=document.querySelector('#wish-form select[name="guest"]'); if(gsel) gsel.selectedIndex=c.guest+1;
   document.documentElement.dataset.thiep=c.key;
