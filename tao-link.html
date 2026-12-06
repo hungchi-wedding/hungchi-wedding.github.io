@@ -17,7 +17,7 @@ h1{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:600;color:v
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px -18px rgba(75,30,38,.35)}
 label{display:block;font-family:"Playfair Display",serif;font-weight:600;color:var(--red);font-size:15px;margin-bottom:6px}
 .hint{margin:6px 0 0;color:var(--muted);font-size:13.5px}
-textarea,input[type=url]{width:100%;font:inherit;font-size:16px;color:#2e1418;background:#fff;border:1.5px solid #cdbcae;border-radius:12px;padding:12px 14px}
+textarea,input[type=url],select{width:100%;font:inherit;font-size:16px;color:#2e1418;background:#fff;border:1.5px solid #cdbcae;border-radius:12px;padding:12px 14px}
 textarea{min-height:170px;resize:vertical}
 textarea:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid #b4b998;outline-offset:2px}
 details{margin-top:12px}
@@ -50,6 +50,13 @@ button{font:inherit;cursor:pointer;border-radius:24px;min-height:46px;padding:0 
   </header>
 
   <section class="card">
+    <label for="kind">Loại thiệp</label>
+    <select id="kind">
+      <option value="nhagai">Nhà gái · Bữa cơm thân mật 16:00 thứ Bảy 19/12</option>
+      <option value="nhatrai1">Nhà trai · Bữa cơm thân mật 17:00 thứ Bảy 19/12</option>
+      <option value="nhatrai2" selected>Nhà trai · Lễ thành hôn 10:00 Chủ Nhật 20/12</option>
+    </select>
+    <p class="hint" style="margin-bottom:16px">Mỗi lần chọn một loại, tạo link cho nhóm khách tương ứng.</p>
     <label for="names">Tên khách mời (mỗi người một dòng)</label>
     <textarea id="names" placeholder="Gia đình anh Nam&#10;Bạn Lan&#10;Cháu ông Cảnh bà Ỏi"></textarea>
     <p class="hint">Viết có dấu, đúng như muốn hiện trên thiệp. Ví dụ "Gia đình anh Nam" sẽ hiện là "Trân trọng kính mời GIA ĐÌNH ANH NAM".</p>
@@ -78,7 +85,7 @@ button{font:inherit;cursor:pointer;border-radius:24px;min-height:46px;padding:0 
 (function(){
   var $=function(id){return document.getElementById(id)};
   var names=$("names"),base=$("base"),out=$("out"),status=$("status"),copyAll=$("copyAll"),manual=$("manual"),manualText=$("manualText");
-  var current=[];
+  var current=[],kind=$("kind");
   function enc(name){var b=new TextEncoder().encode(name),h="";for(var i=0;i<b.length;i++)h+=b[i].toString(16).padStart(2,"0");return "k-"+h;}
   if(!base.value){ base.value=new URL("./",location.href).href; }
   function baseUrl(){return (base.value||"").trim().split("#")[0].split("?")[0];}
@@ -94,16 +101,16 @@ button{font:inherit;cursor:pointer;border-radius:24px;min-height:46px;padding:0 
     if(!current.length){var li=document.createElement("li");li.innerHTML='<p class="empty">Danh sách link sẽ hiện ở đây.</p>';out.appendChild(li);copyAll.style.display="none";return;}
     current.forEach(function(g){
       var li=document.createElement("li");li.className="item";
-      var nm=document.createElement("div");nm.className="nm";nm.textContent=g.name;
+      var nm=document.createElement("div");nm.className="nm";nm.textContent=g.name;var kd=document.createElement("span");kd.className="lk";kd.textContent=g.kind;
       var lk=document.createElement("span");lk.className="lk";lk.textContent=g.url;
       var acts=document.createElement("div");acts.className="acts";
       var b=document.createElement("button");b.type="button";b.className="primary";b.textContent="Sao chép link";
       b.addEventListener("click",function(){copy(g.url,"Đã sao chép link của "+g.name+".");});
       var m=document.createElement("button");m.type="button";m.className="ghost";m.textContent="Sao chép kèm lời mời";
-      m.addEventListener("click",function(){copy("Trân trọng kính mời "+g.name+" tới dự lễ cưới của Lê Hưng & Thuỳ Chi. Thiệp mời: "+g.url,"Đã sao chép lời mời cho "+g.name+".");});
+      m.addEventListener("click",function(){copy("Trân trọng kính mời "+g.name+" tới dự lễ cưới của Lê Kiều Hưng & Bùi Thuỳ Chi. Thiệp mời: "+g.url,"Đã sao chép lời mời cho "+g.name+".");});
       var a=document.createElement("a");a.className="open";a.href=g.url;a.target="_blank";a.rel="noopener";a.textContent="Xem thử";
       acts.appendChild(b);acts.appendChild(m);acts.appendChild(a);
-      li.appendChild(nm);li.appendChild(lk);li.appendChild(acts);out.appendChild(li);
+      li.appendChild(nm);li.appendChild(kd);li.appendChild(lk);li.appendChild(acts);out.appendChild(li);
     });
     copyAll.style.display="inline-flex";
   }
@@ -111,7 +118,7 @@ button{font:inherit;cursor:pointer;border-radius:24px;min-height:46px;padding:0 
     var u=baseUrl();
     if(!/^(https?|file):/.test(u)){say("Link thiệp gốc chưa đúng.");return;}
     var seen={};current=names.value.split(/\r?\n/).map(function(x){return x.trim().replace(/\s+/g," ")}).filter(function(x){if(!x||seen[x])return false;seen[x]=1;return true;}).slice(0,500)
-      .map(function(n){n=n.slice(0,60);return {name:n,url:u+"?ten="+encodeURIComponent(n)};});
+      .map(function(n){n=n.slice(0,60);return {name:n,kind:kind.options[kind.selectedIndex].text,url:u+"?thiep="+kind.value+"&ten="+encodeURIComponent(n)};});
     manual.style.display="none";
     render();
     say(current.length?("Đã tạo "+current.length+" link."):"Bạn chưa nhập tên khách nào.");

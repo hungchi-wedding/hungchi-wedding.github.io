@@ -1,4 +1,27 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script>
+/* ===== 3 LOẠI THIỆP: ?thiep=nhagai | nhatrai1 | nhatrai2 (mặc định: nhatrai2) ===== */
+(function(){
+  var TRAI={k:"NHÀ TRAI",p:"Ông Lê Văn Hùng<br>Bà Vũ Thị Thơm"}, GAI={k:"NHÀ GÁI",p:"Ông Bùi Văn Cường<br>Bà Nguyễn Thị Quyên"};
+  var ADDR_TRAI="Số 28 Phùng Khắc Khoan, P. Hòa Bình, Phú Thọ", ADDR_GAI="Km 10, Đại Lộ Thăng Long, Thôn Yên Lũng, An Khánh, Hà Nội";
+  var LTH={h3:"LỄ THÀNH HÔN",sub:"Chủ Nhật 20.12 · Tư gia nhà trai",ev:[["10:00","Lễ thành hôn"]]};
+  var V={
+    nhagai:{label:"Nhà gái · 16:00 thứ Bảy 19/12",bride:true,fam:[GAI,TRAI],lead:"BỮA CƠM THÂN MẬT",time:"16:00, THỨ BẢY",day:19,dow:"thứ Bảy",ts:"2026-12-19T16:00:00+07:00",
+      lunar:"(Tức ngày 11 tháng 11 năm Bính Ngọ)",venue:"TƯ GIA NHÀ GÁI",addr:ADDR_GAI,extra:true,guest:1,
+      tl:[{h3:"BỮA CƠM THÂN MẬT",sub:"Thứ Bảy 19.12 · Tư gia nhà gái",ev:[["16:00","Đón khách"],["16:30","Khai tiệc"]]},LTH]},
+    nhatrai1:{label:"Nhà trai · 17:00 thứ Bảy 19/12",fam:[TRAI,GAI],lead:"BỮA CƠM THÂN MẬT",time:"17:00, THỨ BẢY",day:19,dow:"thứ Bảy",ts:"2026-12-19T17:00:00+07:00",
+      lunar:"(Tức ngày 11 tháng 11 năm Bính Ngọ)",venue:"TƯ GIA NHÀ TRAI",addr:ADDR_TRAI,extra:true,guest:0,
+      tl:[{h3:"BỮA CƠM THÂN MẬT",sub:"Thứ Bảy 19.12 · Tư gia nhà trai",ev:[["17:00","Đón khách"],["17:30","Khai tiệc"]]},LTH]},
+    nhatrai2:{label:"Nhà trai · 10:00 Chủ Nhật 20/12",fam:[TRAI,GAI],lead:"LỄ THÀNH HÔN",time:"10:00, CHỦ NHẬT",day:20,dow:"Chủ Nhật",ts:"2026-12-20T10:00:00+07:00",
+      lunar:"(Tức ngày 12 tháng 11 năm Bính Ngọ)",venue:"TƯ GIA NHÀ TRAI",addr:ADDR_TRAI,extra:false,guest:0,
+      tl:[{h3:"LỄ THÀNH HÔN",sub:"Chủ Nhật 20.12 · Tư gia nhà trai",ev:[["10:00","Đón khách"],["10:30","Lễ thành hôn"],["11:00","Khai tiệc"]]}]}
+  };
+  var k="nhatrai2";
+  try{ var q=new URLSearchParams(location.search).get("thiep"); if(q&&V[q]) k=q; }catch(e){}
+  var c=V[k]; c.key=k; c.t=Date.parse(c.ts); window.THIEP=c;
+})();
+</script>
+
 <div class="intro" id="intro" role="dialog" aria-label="Mở thiệp cưới">
   <div class="half left"></div><div class="half right"></div>
   <div class="intro-inner">
@@ -22,7 +45,7 @@
 })();
 </script>
 
-<title>Lê Hưng & Thuỳ Chi</title>
+<title>Lê Kiều Hưng & Bùi Thuỳ Chi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -635,6 +658,10 @@ img.bfly.b1{left:18px !important;top:212px !important;width:80px !important}
 .hc-crest.mono-dark .h,.hc-crest.mono-dark .c{color:#4b1e26}.hc-crest.mono-dark .a{color:#7a3440}
 .hc-crest.couple-crest{margin:6px auto 18px}
 .sp-title{letter-spacing:.3em !important;font-size:30px !important}
+.lth-note{margin:14px auto 0;max-width:300px;padding-top:12px;border-top:1px solid rgba(239,228,210,.35);font-size:14.5px;line-height:1.6;color:var(--silver)}
+.lth-note b{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:.06em;color:#fff}
+.tl-group h3 small{display:block;margin-top:2px;font-family:"Lora",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:.02em;font-size:13px;text-transform:none;color:#d8c9b6}
+
 </style>
 
 
@@ -852,7 +879,7 @@ img.bfly.b1{left:18px !important;top:212px !important;width:80px !important}
 
 <script>
 (function(){
-  var target = Date.parse("2026-12-12T11:00:00+07:00");
+  var target = (window.THIEP?THIEP.t:Date.parse("2026-12-20T10:00:00+07:00"));
   var el = {d:document.getElementById("cd-d"),h:document.getElementById("cd-h"),m:document.getElementById("cd-m"),s:document.getElementById("cd-s")};
   function pad(n){return String(n).padStart(2,"0")}
   function tick(){
@@ -893,7 +920,7 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbyFW8kASlk_rxRNMLbCtdLa
 
 <script>
 (function(){
-  var target=Date.parse("2026-12-12T11:00:00+07:00");
+  var target=(window.THIEP?THIEP.t:Date.parse("2026-12-20T10:00:00+07:00"));
   var ids=["cd2-d","cd2-h","cd2-m","cd2-s"].map(function(i){return document.getElementById(i)});
   function pad(n){return String(n).padStart(2,"0")}
   function tick(){var t=Math.max(0,Math.floor((target-Date.now())/1000));
@@ -985,6 +1012,44 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbyFW8kASlk_rxRNMLbCtdLa
     st.style.zoom=z; if(note) note.style.zoom=Math.min(1,z);
   }
   fit(); window.addEventListener("resize",fit); window.addEventListener("orientationchange",fit);
+})();
+</script>
+<script>
+(function(){
+  var c=window.THIEP; if(!c) return;
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return document.querySelectorAll(s)};
+  var dd=String(c.day).padStart(2,"0"), dot=dd+" · 12 · 2026";
+  $$(".intro-date,.hearts .bottom .date,.datebar,.end-date").forEach(function(e){e.textContent=dot});
+  var f=$$(".families > div:not(.rule)");
+  c.fam.forEach(function(x,i){ if(f[i]) f[i].innerHTML="<h3>"+x.k+"</h3><p>"+x.p+"</p>"; });
+  var ld=$(".invite .lead"); if(ld) ld.innerHTML="TRÂN TRỌNG KÍNH MỜI TỚI DỰ "+c.lead+"<br>CÙNG GIA ĐÌNH CHÚNG TÔI";
+  var w=$(".invite .when"); if(w) w.innerHTML="ĐƯỢC TỔ CHỨC VÀO LÚC<br>"+c.time;
+  var dl=$(".dateline .day"); if(dl) dl.textContent=dd;
+  var lu=$(".invite .lunar"); if(lu) lu.textContent=c.lunar;
+  var vh=$(".venue h4"); if(vh) vh.textContent="TẠI "+c.venue;
+  var vp=$(".venue p"); if(vp) vp.textContent=c.addr;
+  var mp=$(".invite .map"); if(mp) mp.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.addr);
+  if(c.extra && vp){ var x=document.createElement("p"); x.className="lth-note";
+    x.innerHTML="Lễ thành hôn được tổ chức tại tư gia nhà trai<br><b>10:00 · Chủ Nhật 20.12.2026</b><br><i>(Tức ngày 12 tháng 11 năm Bính Ngọ)</i>";
+    vp.parentNode.appendChild(x); }
+  if(c.bride){ ["#intro .intro-names",".hearts .bottom h2",".invite .names"].forEach(function(s){
+      var h=$(s); if(!h) return; var im=h.querySelectorAll("img.ti"); if(im.length===2){ h.insertBefore(im[1],im[0]); h.appendChild(im[0]); h.insertBefore(im[1],h.firstChild);} 
+      if(h.hasAttribute("aria-label")) h.setAttribute("aria-label","Thuỳ Chi và Lê Hưng"); });
+    var cp=$(".couple"); if(cp){ var pg=cp.querySelector(".pol.g"),wg=cp.querySelector(".who.g"),pb=cp.querySelector(".pol.b"),wb=cp.querySelector(".who.b");
+      if(pg&&pb){ cp.insertBefore(pb,pg); cp.insertBefore(wb,pg); cp.classList.add("bride-first"); } }
+  }
+  $$(".cal td.hl").forEach(function(td){ td.classList.remove("hl"); td.innerHTML=td.textContent; });
+  $$(".cal td").forEach(function(td){ if(td.textContent.trim()===String(c.day)){ td.classList.add("hl"); td.innerHTML="<span>"+c.day+"</span>"; } });
+  var cal=$(".cal"); if(cal) cal.setAttribute("aria-label","Lịch tháng 12 năm 2026, ngày "+c.day+" "+c.dow);
+  var gs=$$(".tl-group");
+  gs.forEach(function(g,i){ var d=c.tl[i]; if(!d){ g.hidden=true; g.style.display="none"; return; }
+    g.querySelector("h3").innerHTML=d.h3+"<small>"+d.sub+"</small>";
+    var evs=g.querySelectorAll(".tl .ev"), icons=[].map.call(g.closest(".timeline-page").querySelectorAll(".tl-ico"),function(i){return i.src});
+    evs.forEach(function(e,j){ var v=d.ev[j]; if(!v){ e.style.display="none"; return; }
+      e.querySelector(".t").textContent=v[0]; e.querySelector(".n").textContent=v[1]; });
+  });
+  var gsel=document.querySelector('#wish-form select[name="guest"]'); if(gsel) gsel.selectedIndex=c.guest+1;
+  document.documentElement.dataset.thiep=c.key;
 })();
 </script>
 <script>
