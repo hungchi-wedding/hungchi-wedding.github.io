@@ -3,6 +3,7 @@
 /* ===== 3 LOẠI THIỆP: ?thiep=nhagai | nhatrai1 | nhatrai2 (mặc định: nhatrai2) ===== */
 (function(){
   var TRAI={k:"NHÀ TRAI",p:"Ông Lê Văn Hùng<br>Bà Vũ Thị Thơm"}, GAI={k:"NHÀ GÁI",p:"Ông Bùi Văn Cường<br>Bà Nguyễn Thị Quyên"};
+  var MAP_TRAI="https://maps.app.goo.gl/poUcFGDma9LR7ZHp6";
   var ADDR_TRAI="Số 28 Phùng Khắc Khoan, P. Hòa Bình, Phú Thọ", ADDR_GAI="Km 10, Đại Lộ Thăng Long, Thôn Yên Lũng, An Khánh, Hà Nội";
   var LTH={h3:"LỄ THÀNH HÔN",sub:"Chủ Nhật 20.12 · Tư gia nhà trai",ev:[["10:00","Lễ thành hôn"]]};
   var V={
@@ -10,10 +11,10 @@
       lunar:"(Tức ngày 11 tháng 11 năm Bính Ngọ)",venue:"TƯ GIA NHÀ GÁI",addr:ADDR_GAI,extra:true,guest:1,
       tl:[{h3:"BỮA CƠM THÂN MẬT",sub:"Thứ Bảy 19.12 · Tư gia nhà gái",ev:[["16:00","Đón khách"],["","Khai tiệc"]]}]},
     nhatrai1:{label:"Nhà trai · 17:00 thứ Bảy 19/12",fam:[TRAI,GAI],lead:"BỮA CƠM THÂN MẬT",time:"17:00, THỨ BẢY",day:19,dow:"thứ Bảy",ts:"2026-12-19T17:00:00+07:00",
-      lunar:"(Tức ngày 11 tháng 11 năm Bính Ngọ)",venue:"TƯ GIA NHÀ TRAI",addr:ADDR_TRAI,extra:true,guest:0,
+      lunar:"(Tức ngày 11 tháng 11 năm Bính Ngọ)",venue:"TƯ GIA NHÀ TRAI",addr:ADDR_TRAI,map:MAP_TRAI,extra:true,guest:0,
       tl:[{h3:"BỮA CƠM THÂN MẬT",sub:"Thứ Bảy 19.12 · Tư gia nhà trai",ev:[["17:00","Đón khách"],["","Khai tiệc"]]}]},
     nhatrai2:{label:"Nhà trai · 10:00 Chủ Nhật 20/12",fam:[TRAI,GAI],lead:"LỄ THÀNH HÔN",time:"10:00, CHỦ NHẬT",day:20,dow:"Chủ Nhật",ts:"2026-12-20T10:00:00+07:00",
-      lunar:"(Tức ngày 12 tháng 11 năm Bính Ngọ)",venue:"TƯ GIA NHÀ TRAI",addr:ADDR_TRAI,extra:false,guest:0,
+      lunar:"(Tức ngày 12 tháng 11 năm Bính Ngọ)",venue:"TƯ GIA NHÀ TRAI",addr:ADDR_TRAI,map:MAP_TRAI,extra:false,guest:0,
       tl:[{h3:"LỄ THÀNH HÔN",sub:"Chủ Nhật 20.12 · Tư gia nhà trai",ev:[["10:00","Đón khách"],["","Lễ thành hôn"],["","Khai tiệc"]]}]}
   };
   var k="nhatrai2";
@@ -1027,7 +1028,7 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbyFW8kASlk_rxRNMLbCtdLa
   var lu=$(".invite .lunar"); if(lu) lu.textContent=c.lunar;
   var vh=$(".venue h4"); if(vh) vh.textContent="TẠI "+c.venue;
   var vp=$(".venue p"); if(vp) vp.textContent=c.addr;
-  var mp=$(".invite .map"); if(mp) mp.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.addr);
+  var mp=$(".invite .map"); if(mp) mp.href=c.map||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.addr));
   if(false && c.extra && vp){ var x=document.createElement("p"); x.className="lth-note";
     x.innerHTML="Lễ thành hôn được tổ chức tại tư gia nhà trai<br><b>10:00 · Chủ Nhật 20.12.2026</b><br><i>(Tức ngày 12 tháng 11 năm Bính Ngọ)</i>";
     vp.parentNode.appendChild(x); }
