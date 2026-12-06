@@ -1029,7 +1029,7 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbyFW8kASlk_rxRNMLbCtdLa
   var vh=$(".venue h4"); if(vh) vh.textContent="TẠI "+c.venue;
   var vp=$(".venue p"); if(vp) vp.textContent=c.addr;
   var mp=$(".invite .map"); if(mp) mp.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.addr);
-  if(c.extra && vp){ var x=document.createElement("p"); x.className="lth-note";
+  if(false && c.extra && vp){ var x=document.createElement("p"); x.className="lth-note";
     x.innerHTML="Lễ thành hôn được tổ chức tại tư gia nhà trai<br><b>10:00 · Chủ Nhật 20.12.2026</b><br><i>(Tức ngày 12 tháng 11 năm Bính Ngọ)</i>";
     vp.parentNode.appendChild(x); }
   if(c.bride){ ["#intro .intro-names",".hearts .bottom h2",".invite .names"].forEach(function(s){
