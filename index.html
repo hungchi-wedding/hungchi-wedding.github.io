@@ -856,7 +856,6 @@ img.bfly.b1{left:18px !important;top:212px !important;width:80px !important}
       <label><span class="vh">Tên của bạn</span><input name="name" required autocomplete="name" placeholder="Tên của bạn"></label>
       <label><span class="vh">Lời nhắn</span><textarea name="msg" required placeholder="Gửi lời nhắn đến cô dâu chú rể"></textarea></label>
       <label><span class="vh">Bạn sẽ đến chứ?</span><select name="come" required><option value="" disabled selected>Bạn sẽ đến chứ?</option><option>Chắc chắn rồi!</option><option>Rất tiếc, mình không đến được</option></select></label>
-      <label><span class="vh">Bạn là khách mời của ai?</span><select name="guest" required><option value="" disabled selected>Bạn là khách mời của ai?</option><option>Nhà trai – Chú rể Lê Hưng</option><option>Nhà gái – Cô dâu Thuỳ Chi</option></select></label>
       <button type="submit">GỬI LỜI NHẮN &amp; XÁC NHẬN</button>
     </form>
     <p class="thanks" id="wish-thanks" aria-live="polite"></p>
@@ -904,7 +903,7 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbyFW8kASlk_rxRNMLbCtdLa
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var name=f.elements.name.value.trim(),msg=f.elements.msg.value.trim();
-    var come=f.elements.come?f.elements.come.value:"", guest=f.elements.guest?f.elements.guest.value:"";
+    var come=f.elements.come?f.elements.come.value:"", guest=window.THIEP?THIEP.label:"";
     var invited=(document.querySelector(".ig-2")||{}).textContent||"";
     function done(){ th.textContent="Cảm ơn "+name+" vì lời chúc thật ý nghĩa! Lời chúc đã được gửi tới cô dâu chú rể."; f.reset(); btn.disabled=false; btn.textContent=label; }
     var label=btn.textContent;
@@ -1036,7 +1035,7 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbyFW8kASlk_rxRNMLbCtdLa
       var h=$(s); if(!h) return; var im=h.querySelectorAll("img.ti"); if(im.length===2){ h.insertBefore(im[1],im[0]); h.appendChild(im[0]); h.insertBefore(im[1],h.firstChild);} 
       if(h.hasAttribute("aria-label")) h.setAttribute("aria-label","Thuỳ Chi và Lê Hưng"); });
     var cp=$(".couple"); if(cp){ var pg=cp.querySelector(".pol.g"),wg=cp.querySelector(".who.g"),pb=cp.querySelector(".pol.b"),wb=cp.querySelector(".who.b");
-      if(pg&&pb){ cp.insertBefore(pb,pg); cp.insertBefore(wb,pg); cp.classList.add("bride-first"); } }
+      if(pg&&pb&&wg&&wb){ var ig=pg.querySelector("img"),ib=pb.querySelector("img"); pg.appendChild(ib); pb.appendChild(ig); var t=wg.innerHTML; wg.innerHTML=wb.innerHTML; wb.innerHTML=t; cp.classList.add("bride-first"); } }
   }
   $$(".cal td.hl").forEach(function(td){ td.classList.remove("hl"); td.innerHTML=td.textContent; });
   $$(".cal td").forEach(function(td){ if(td.textContent.trim()===String(c.day)){ td.classList.add("hl"); td.innerHTML="<span>"+c.day+"</span>"; } });
